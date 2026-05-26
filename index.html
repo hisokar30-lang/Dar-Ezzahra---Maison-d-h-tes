@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dar Ezzahra – Maison d'hôtes | Boutique Guest House in Tunisia</title>
+    <meta name="description" content="Discover Dar Ezzahra, an exquisite maison d'hôtes in Tunisia. Experience authentic hospitality, elegant rooms, and the warmth of Tunisian culture." />
+    <meta name="theme-color" content="#d4a373" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            color: #4d3526;
+            background: #fdf9f4;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: #2c1810;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+            color: #2c1810;
+        }
+        .section-subtitle {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            color: #c49464;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+        .divider {
+            width: 60px; height: 1px;
+            background: #d4a373;
+            margin: 20px auto 28px;
+        }
+        .text-center { text-align: center; }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #fcf8f3;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; }
+        .loader-ornament {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4a373;
+            letter-spacing: 6px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .loader-bar {
+            width: 120px; height: 1px; background: #e8ddd0;
+            margin-top: 20px; overflow: hidden; border-radius: 2px;
+        }
+        .loader-bar-fill {
+            height: 100%; width: 0; background: #d4a373;
+            animation: loadBar 1.8s ease forwards;
+        }
+        @keyframes loadBar { to { width: 100%; } }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(252, 248, 243, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 24px;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #fcf8f3;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        nav.scrolled .nav-logo { color: #2c1810; }
+        .nav-logo span { color: #d4a373; }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(252, 248, 243, 0.85);
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+            background: #d4a373;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #fcf8f3; }
+        nav.scrolled .nav-links a { color: #5c3f2e; }
+        nav.scrolled .nav-links a:hover { color: #2c1810; }
+        nav.scrolled .nav-links a::after { background: #d4a373; }
+
+        .nav-cta {
+            background: #d4a373;
+            color: #fcf8f3 !important;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.75rem !important;
+            letter-spacing: 1px;
+            transition: all 0.3s !important;
+        }
+        .nav-cta:hover { background: #c49363; transform: translateY(-1px); }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; z-index: 1001; padding: 4px;
+        }
+        .hamburger span {
+            width: 28px; height: 1.5px; background: #fcf8f3;
+            transition: all 0.3s;
+        }
+        nav.scrolled .hamburger span { background: #2c1810; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative; height: 100vh; min-height: 600px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .hero-video-bg {
+            position: absolute; inset: 0; z-index: 0;
+        }
+        .hero-video-bg img {
+            width: 100%; height: 100%; object-fit: cover;
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-out forwards;
+        }
+        @keyframes heroZoom { 0% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(20, 18, 15, 0.65) 0%,
+                rgba(20, 18, 15, 0.3) 50%,
+                rgba(20, 18, 15, 0.55) 100%
+            );
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; color: #fcf8f3;
+            padding: 0 24px;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+            border: 1px solid rgba(252, 248, 243, 0.25);
+            padding: 8px 24px; margin-bottom: 32px;
+            font-weight: 300; border-radius: 50px;
+            opacity: 0;
+            animation: fadeUp 1s 0.4s forwards;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 400;
+            color: #fcf8f3;
+            line-height: 1.08;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp 1s 0.6s forwards;
+        }
+        .hero h1 span { font-style: italic; color: #d4a373; }
+        .hero p {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            font-weight: 300;
+            color: rgba(252, 248, 243, 0.75);
+            margin-bottom: 40px;
+            max-width: 560px; margin-left: auto; margin-right: auto;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 1s 0.8s forwards;
+        }
+        .hero-buttons { opacity: 0; animation: fadeUp 1s 1s forwards; }
+        .btn-primary {
+            display: inline-block;
+            background: #d4a373;
+            color: #fcf8f3;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: #c49363; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 163, 115, 0.3); }
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid rgba(252, 248, 243, 0.4);
+            color: #fcf8f3;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            margin-left: 16px;
+        }
+        .btn-outline:hover { border-color: #d4a373; background: rgba(212, 163, 115, 0.1); }
+
+        .hero-scroll {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            z-index: 2;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px;
+            opacity: 0; animation: fadeUp 1s 1.4s forwards;
+        }
+        .hero-scroll span {
+            font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(252, 248, 243, 0.5);
+        }
+        .scroll-line {
+            width: 1px; height: 40px; background: rgba(252, 248, 243, 0.3);
+            position: relative; overflow: hidden;
+        }
+        .scroll-line::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; background: #d4a373;
+            animation: scrollDown 2s ease infinite;
+        }
+        @keyframes scrollDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ABOUT ===== */
+        .about-section {
+            background: #fcf8f3;
+            position: relative;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        .about-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s;
+        }
+        .about-image:hover img { transform: scale(1.03); }
+        .about-image::after {
+            content: '';
+            position: absolute; bottom: -40px; right: -40px;
+            width: 200px; height: 200px;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+        }
+        .about-text .section-title { margin-bottom: 24px; }
+        .about-text p {
+            color: #5c3f2e;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .about-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #d4a373;
+            margin-top: 24px;
+        }
+        .about-stats {
+            display: flex; gap: 48px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e8ddd0;
+        }
+        .stat-item h3 {
+            font-size: 2.2rem; color: #d4a373; font-weight: 400;
+        }
+        .stat-item p {
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+            color: #7a5c44; margin-bottom: 0;
+        }
+
+        /* ===== ROOMS ===== */
+        .rooms-section {
+            background: #f5efe8;
+        }
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .room-card {
+            background: #fcf8f3;
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .room-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.06); }
+        .room-card-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        .room-card-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .room-card:hover .room-card-image img { transform: scale(1.05); }
+        .room-card-badge {
+            position: absolute; top: 20px; right: 20px;
+            background: rgba(252, 248, 243, 0.9);
+            color: #2c1810;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        .room-card-body { padding: 28px; }
+        .room-card-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .room-card-body .room-features {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .room-card-body .room-features span {
+            font-size: 0.75rem;
+            color: #7a5c44;
+            letter-spacing: 0.5px;
+        }
+        .room-card-body .room-features i {
+            color: #d4a373;
+            margin-right: 6px;
+            font-size: 0.7rem;
+        }
+        .room-cta {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e8ddd0;
+            text-align: center;
+        }
+        .room-cta .btn-primary {
+            padding: 12px 28px;
+            font-size: 0.75rem;
+            width: 100%;
+            text-align: center;
+        }
+        .room-cta .btn-primary i {
+            margin-right: 6px;
+        }
+
+        /* ===== AMENITIES ===== */
+        .amenities-section {
+            background: #fcf8f3;
+            position: relative;
+        }
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 48px;
+        }
+        .amenity-item {
+            text-align: center;
+            padding: 40px 20px;
+            transition: all 0.3s;
+        }
+        .amenity-item:hover { transform: translateY(-4px); }
+        .amenity-icon {
+            width: 70px; height: 70px;
+            margin: 0 auto 20px;
+            border: 1px solid #e8ddd0;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem;
+            color: #d4a373;
+            transition: all 0.3s;
+        }
+        .amenity-item:hover .amenity-icon {
+            background: #d4a373;
+            color: #fcf8f3;
+            border-color: #d4a373;
+        }
+        .amenity-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .amenity-item p {
+            font-size: 0.85rem;
+            color: #7a5c44;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOD / DINING ===== */
+        .dining-section {
+            background: #f5efe8;
+        }
+        .dining-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .dining-text .section-subtitle { text-align: left; }
+        .dining-text p { color: #5c3f2e; line-height: 1.8; margin-bottom: 20px; }
+        .dining-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .dining-gallery img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-radius: 2px;
+            transition: transform 0.5s;
+        }
+        .dining-gallery img:hover { transform: scale(1.03); }
+        .dining-gallery img:first-child {
+            grid-column: 1 / -1;
+            height: 260px;
+        }
+
+        /* ===== LOCAL CULTURE ===== */
+        .culture-section {
+            background: #fcf8f3;
+        }
+        .culture-content {
+            max-width: 700px; margin: 0 auto;
+            text-align: center;
+        }
+        .culture-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .culture-card {
+            background: #f5efe8;
+            padding: 36px 24px;
+            border-radius: 2px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+        .culture-card:hover { background: #d4a373; color: #fcf8f3; }
+        .culture-card:hover h4 { color: #fcf8f3; }
+        .culture-card:hover i { color: #fcf8f3; }
+        .culture-card i {
+            font-size: 2rem; color: #d4a373;
+            margin-bottom: 16px;
+            transition: color 0.3s;
+        }
+        .culture-card h4 {
+            font-size: 1.2rem; margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+        .culture-card p {
+            font-size: 0.85rem; color: #7a5c44;
+            line-height: 1.6;
+        }
+        .culture-card:hover p { color: rgba(252, 248, 243, 0.7); }
+
+        /* ===== GALLERY ===== */
+        .gallery-section {
+            background: #f5efe8;
+        }
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 8px;
+            margin-top: 48px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item::after {
+            content: '+';
+            position: absolute; inset: 0;
+            background: rgba(20, 18, 15, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: #fcf8f3;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(7) { grid-column: span 1; grid-row: span 2; }
+        .gallery-item:nth-child(8) { grid-column: span 2; grid-row: span 1; }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 9998;
+            background: rgba(20, 18, 15, 0.95);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: all 0.4s;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img {
+            max-width: 90vw; max-height: 90vh;
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute; top: 30px; right: 30px;
+            color: #fcf8f3; font-size: 2rem; cursor: pointer;
+            background: none; border: none;
+        }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            color: #fcf8f3; font-size: 2rem; cursor: pointer;
+            background: none; border: none; padding: 20px;
+        }
+        .lightbox-nav.prev { left: 20px; }
+        .lightbox-nav.next { right: 20px; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: #fcf8f3;
+        }
+        .testimonials-slider {
+            max-width: 700px; margin: 48px auto 0;
+            position: relative; overflow: hidden;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .testimonial {
+            min-width: 100%;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .testimonial-stars {
+            color: #d4a373;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .testimonial blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: #3a2a1e;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .testimonial-author {
+            font-size: 0.9rem;
+            color: #7a5c44;
+        }
+        .testimonial-author strong {
+            color: #2c1810;
+            font-weight: 500;
+        }
+        .testimonial-dots {
+            display: flex; justify-content: center; gap: 8px;
+            margin-top: 32px;
+        }
+        .testimonial-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #d4c9bd;
+            border: none; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .testimonial-dot.active { background: #d4a373; width: 24px; border-radius: 4px; }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: #f5efe8;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 48px;
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+        .contact-info-item {
+            display: flex; gap: 16px;
+            margin-bottom: 20px;
+        }
+        .contact-info-item i {
+            color: #d4a373;
+            font-size: 1.2rem;
+            margin-top: 4px;
+            width: 24px;
+        }
+        .contact-info-item p { color: #5c3f2e; font-size: 0.9rem; line-height: 1.6; }
+        .contact-info-item p strong { color: #2c1810; }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #e8ddd0;
+            background: #fcf8f3;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #3a2a1e;
+            margin-bottom: 16px;
+            border-radius: 2px;
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #d4a373;
+        }
+        .contact-form textarea { height: 120px; resize: vertical; }
+
+        /* ===== MAP ===== */
+        .map-section {
+            height: 400px;
+            position: relative;
+        }
+        .map-section iframe {
+            width: 100%; height: 100%; border: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1816;
+            color: rgba(252, 248, 243, 0.6);
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: #fcf8f3;
+            margin-bottom: 12px;
+        }
+        .footer-brand h3 span { color: #d4a373; }
+        .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 300px; }
+        .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(252, 248, 243, 0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(252, 248, 243, 0.6);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            border-color: #d4a373;
+            color: #d4a373;
+        }
+        .footer-col h4 {
+            font-size: 0.9rem;
+            color: #fcf8f3;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a {
+            font-size: 0.85rem;
+            color: rgba(252, 248, 243, 0.5);
+            transition: color 0.3s;
+        }
+        .footer-col ul li a:hover { color: #d4a373; }
+        .footer-bottom {
+            border-top: 1px solid rgba(252, 248, 243, 0.08);
+            padding-top: 24px;
+            display: flex; justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image { height: 350px; }
+            .dining-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 280px;
+                height: 100vh; background: rgba(20, 18, 15, 0.98);
+                flex-direction: column; justify-content: center;
+                gap: 24px;
+                transition: right 0.4s;
+                backdrop-filter: blur(20px);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { color: rgba(252, 248, 243, 0.85) !important; }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 2.8rem; }
+            .about-stats { flex-direction: column; gap: 24px; }
+            .rooms-grid { grid-template-columns: 1fr; }
+            .gallery-masonry {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 180px;
+            }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .gallery-item:nth-child(7) { grid-row: span 1; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .btn-outline { margin-left: 0; margin-top: 12px; }
+            .hero-buttons { display: flex; flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 480px) {
+            .section-padding { padding: 60px 0; }
+            .hero h1 { font-size: 2.2rem; }
+            .gallery-masonry { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; }
+            .dining-gallery { grid-template-columns: 1fr; }
+            .dining-gallery img:first-child { height: 200px; }
+            .dining-gallery img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div id="preloader">
+        <div class="loader-ornament">✦ DAR EZZAHRA ✦</div>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav prev" onclick="changeLightbox(-1)">&#10094;</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button class="lightbox-nav next" onclick="changeLightbox(1)">&#10095;</button>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">Dar<span>Ezzahra</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">Story</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#dining">Dining</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact" class="nav-cta">Reserve</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-video-bg">
+            <img src="Photo into/1.jpg" alt="Dar Ezzahra" />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Boutique Maison d'hôtes</div>
+            <h1>Dar <span>Ezzahra</span></h1>
+            <p>A sanctuary of tranquillity nestled in the heart of Tunisia — where timeless elegance meets authentic Mediterranean hospitality.</p>
+            <div class="hero-buttons">
+                <a href="#rooms" class="btn-primary">Explore Rooms</a>
+                <a href="#contact" class="btn-outline">Book Your Stay</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <img src="Photo into/2.jpg" alt="Dar Ezzahra interior" />
+                </div>
+                <div class="about-text reveal-right">
+                    <p class="section-subtitle">Our Story</p>
+                    <h2 class="section-title">Where Tradition Meets <br/>Refined Comfort</h2>
+                    <p>
+                        Nestled in the picturesque landscapes of Tunisia, Dar Ezzahra — meaning "House of Blossoming" — 
+                        is a lovingly restored maison d'hôtes that captures the essence of Tunisian hospitality. 
+                        Every corner tells a story of craftsmanship, warmth, and a deep respect for the rich cultural 
+                        heritage that surrounds us.
+                    </p>
+                    <p>
+                        Our guest house is more than just a place to stay; it's an invitation to experience life 
+                        at a gentler rhythm. From the handcrafted zellige tiles to the fragrant jasmine in our 
+                        courtyard, every detail has been curated to offer you an authentic and unforgettable escape.
+                    </p>
+                    <div class="about-signature">— Your hosts at Dar Ezzahra</div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Years of Hospitality</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5</h3>
+                            <p>Curated Suites</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4.9</h3>
+                            <p>Guest Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ROOMS ===== -->
+    <section class="rooms-section section-padding" id="rooms">
+        <div class="container">
+            <div class="text-center reveal">
+                <p class="section-subtitle">Accommodations</p>
+                <h2 class="section-title">Our Rooms & Suites</h2>
+                <div class="divider"></div>
+                <p style="color:#634935; max-width:560px; margin:0 auto;">
+                    Each room is a private haven, thoughtfully designed with authentic Tunisian artistry 
+                    and modern comforts for a truly restorative stay.
+                </p>
+            </div>
+            <div class="rooms-grid">
+                <div class="room-card reveal">
+                    <div class="room-card-image">
+                        <img src="Photo rooms/1.jpg" alt="Suite Jasmin" />
+                        <span class="room-card-badge">Best Seller</span>
+                    </div>
+                    <div class="room-card-body">
+                        <h3>Suite Jasmin</h3>
+                        <p style="color:#634935; font-size:0.85rem; line-height:1.6;">
+                            A spacious suite with a private terrace overlooking the olive groves. 
+                            Adorned with handwoven textiles and warm amber lighting.
+                        </p>
+                        <div class="room-features">
+                            <span><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                            <span><i class="fas fa-shower"></i> Private Bath</span>
+                            <span><i class="fas fa-coffee"></i> Breakfast</span>
+                        </div>
+                        <div class="room-cta">
+                            <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Contact for Availability</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="room-card reveal">
+                    <div class="room-card-image">
+                        <img src="Photo rooms/2.jpg" alt="Chambre Nymphéa" />
+                    </div>
+                    <div class="room-card-body">
+                        <h3>Chambre Nymphéa</h3>
+                        <p style="color:#634935; font-size:0.85rem; line-height:1.6;">
+                            Inspired by the water lilies of the Mediterranean, this room features 
+                            serene blue accents and a tranquil garden view.
+                        </p>
+                        <div class="room-features">
+                            <span><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                            <span><i class="fas fa-shower"></i> Private Bath</span>
+                            <span><i class="fas fa-coffee"></i> Breakfast</span>
+                        </div>
+                        <div class="room-cta">
+                            <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Contact for Availability</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="room-card reveal">
+                    <div class="room-card-image">
+                        <img src="Photo rooms/3.jpg" alt="Suite Royale" />
+                        <span class="room-card-badge">Premium</span>
+                    </div>
+                    <div class="room-card-body">
+                        <h3>Suite Royale</h3>
+                        <p style="color:#634935; font-size:0.85rem; line-height:1.6;">
+                            Our most luxurious offering with a private courtyard fountain, 
+                            antique furnishings, and a lavish marble bathroom.
+                        </p>
+                        <div class="room-features">
+                            <span><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                            <span><i class="fas fa-bath"></i> Marble Bath</span>
+                            <span><i class="fas fa-wine-glass-alt"></i> Mini Bar</span>
+                        </div>
+                        <div class="room-cta">
+                            <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Contact for Availability</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AMENITIES ===== -->
+    <section class="amenities-section section-padding" id="amenities">
+        <div class="container">
+            <div class="text-center reveal">
+                <p class="section-subtitle">The Experience</p>
+                <h2 class="section-title">Thoughtful Amenities</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-utensils"></i></div>
+                    <h4>Gourmet Breakfast</h4>
+                    <p>Traditional Tunisian breakfast prepared fresh daily with local ingredients</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-swimmer"></i></div>
+                    <h4>Swimming Pool</h4>
+                    <p>Saltwater pool surrounded by lush gardens and sun loungers</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-spa"></i></div>
+                    <h4>Wellness Area</h4>
+                    <p>Traditional hammam and massage treatments for ultimate relaxation</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-tree"></i></div>
+                    <h4>Garden Courtyard</h4>
+                    <p>Peaceful courtyard with citrus trees, fountains & shaded seating</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-car"></i></div>
+                    <h4>Parking</h4>
+                    <p>Secure on-site parking for all our guests</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <div class="amenity-icon"><i class="fas fa-concierge-bell"></i></div>
+                    <h4>Concierge</h4>
+                    <p>Personalized recommendations for excursions and local experiences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DINING ===== -->
+    <section class="dining-section section-padding" id="dining">
+        <div class="container">
+            <div class="dining-grid">
+                <div class="dining-text reveal-left">
+                    <p class="section-subtitle">Culinary Journey</p>
+                    <h2 class="section-title">The Flavours of Tunisia</h2>
+                    <p>
+                        At Dar Ezzahra, every meal is a celebration of Tunisian culture. Our kitchen 
+                        honours centuries-old traditions, using locally sourced produce, aromatic spices, 
+                        and time-honoured recipes passed down through generations.
+                    </p>
+                    <p>
+                        From a fragrant couscous royal to delicate pastries drizzled with orange blossom 
+                        honey, each dish tells a story of the land and the sea that surround us.
+                    </p>
+                    <p>
+                        We welcome you to join us for an intimate dining experience under the stars, 
+                        in our candlelit courtyard or the elegant indoor dining room.
+                    </p>
+                    <a href="#contact" class="btn-primary" style="margin-top:16px;">Reserve a Table</a>
+                </div>
+                <div class="dining-gallery reveal-right">
+                    <img src="Photo foods/1.jpg" alt="Tunisian cuisine" />
+                    <img src="Photo foods/2.jpg" alt="Local dish" />
+                    <img src="Photo foods/3.jpg" alt="Dining setup" />
+                    <img src="Photo foods/4.jpg" alt="Couscous" />
+                    <img src="Photo foods/5.jpg" alt="Pastries" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOCAL CULTURE ===== -->
+    <section class="culture-section section-padding" id="culture">
+        <div class="container">
+            <div class="culture-content reveal">
+                <p class="section-subtitle">Discover Tunisia</p>
+                <h2 class="section-title">Embrace the Local Spirit</h2>
+                <div class="divider"></div>
+                <p style="color:#7a5c44; max-width:560px; margin:0 auto;">
+                    Beyond our doors lies a world of vibrant culture, ancient history, and breathtaking landscapes. 
+                    We invite you to explore the treasures of Tunisia.
+                </p>
+            </div>
+            <div class="culture-cards">
+                <div class="culture-card reveal">
+                    <i class="fas fa-archway"></i>
+                    <h4>Historic Medina</h4>
+                    <p>Wander through centuries-old souks and discover artisanal crafts</p>
+                </div>
+                <div class="culture-card reveal">
+                    <i class="fas fa-mountain"></i>
+                    <h4>Mountain Trails</h4>
+                    <p>Explore the lush hills and scenic trails of the Tunisian countryside</p>
+                </div>
+                <div class="culture-card reveal">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h4>Coastal Escapes</h4>
+                    <p>Mediterranean beaches with crystal-clear waters just moments away</p>
+                </div>
+                <div class="culture-card reveal">
+                    <i class="fas fa-wine-bottle"></i>
+                    <h4>Wine & Olives</h4>
+                    <p>Visit local vineyards and olive groves for tastings and tours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <div class="text-center reveal">
+                <p class="section-subtitle">Moments Captured</p>
+                <h2 class="section-title">Photo Gallery</h2>
+                <div class="divider"></div>
+            </div>
+        </div>
+        <div class="gallery-masonry" style="padding:0 24px;">
+            <div class="gallery-item reveal" onclick="openLightbox(0)">
+                <img src="Photo into/3.jpg" alt="Dar Ezzahra ambiance" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(1)">
+                <img src="Photo rooms/4.jpg" alt="Room interior" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(2)">
+                <img src="Photo into/4.jpg" alt="Courtyard" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(3)">
+                <img src="Photo rooms/5.jpg" alt="Room detail" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(4)">
+                <img src="Photo into/5.jpg" alt="Architecture detail" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(5)">
+                <img src="Photo rooms/6.jpg" alt="Suite view" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(6)">
+                <img src="Photo rooms/7.jpg" alt="Bathroom" loading="lazy" />
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(7)">
+                <img src="Photo rooms/8.jpg" alt="Evening ambiance" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section section-padding" id="testimonials">
+        <div class="container">
+            <div class="text-center reveal">
+                <p class="section-subtitle">Guest Voices</p>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimonials-slider reveal">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <blockquote>"An absolute gem. From the moment we arrived, we were enveloped in warmth and beauty. The courtyard at sunset is pure magic. We will return."</blockquote>
+                        <div class="testimonial-author"><strong>Sophie & Marc</strong> — Paris, France</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <blockquote>"The most authentic Tunisian experience we've ever had. The food was spectacular, the room was stunning, and the hosts made us feel like family."</blockquote>
+                        <div class="testimonial-author"><strong>Amira & Karim</strong> — Tunis, Tunisia</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <blockquote>"A peaceful haven. Every detail has been thought of with such care. The breakfast on the terrace overlooking the garden was unforgettable."</blockquote>
+                        <div class="testimonial-author"><strong>Elena</strong> — Milan, Italy</div>
+                    </div>
+                </div>
+                <div class="testimonial-dots" id="testimonialDots">
+                    <button class="testimonial-dot active" onclick="goToTestimonial(0)"></button>
+                    <button class="testimonial-dot" onclick="goToTestimonial(1)"></button>
+                    <button class="testimonial-dot" onclick="goToTestimonial(2)"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <div class="text-center reveal">
+                <p class="section-subtitle">Get in Touch</p>
+                <h2 class="section-title">Reserve Your Stay</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <h3>We'd love to hear from you</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Dar Ezzahra - Maison d'hôtes</strong></p>
+                            <p>36.8986814, 11.1057806<br/>Tunisia</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <p><strong>Phone</strong></p>
+                            <p>+216 XX XXX XXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p><strong>Email</strong></p>
+                            <p>hello@darezzahra.tn</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p><strong>Check-in / Check-out</strong></p>
+                            <p>From 15:00 / Until 11:00</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form reveal-right" onsubmit="event.preventDefault(); alert('Thank you for your inquiry! We will respond within 24 hours.');">
+                    <input type="text" placeholder="Your Name" required />
+                    <input type="email" placeholder="Email Address" required />
+                    <input type="text" placeholder="Phone Number" />
+                    <input type="text" placeholder="Check-in Date" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" />
+                    <input type="text" placeholder="Check-out Date" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" />
+                    <textarea placeholder="Your Message or Special Requests" required></textarea>
+                    <button type="submit" class="btn-primary" style="width:100%;">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBoYjeRtfVI0Jd8Q_9mnflo9i4sOYpShB0&q=36.8986814,11.1057806&center=36.8986814,11.1057806&zoom=14&language=en"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Dar Ezzahra location"
+        ></iframe>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Dar<span>Ezzahra</span></h3>
+                    <p>A boutique maison d'hôtes where timeless Tunisian hospitality meets refined comfort. Your sanctuary awaits.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#rooms">Rooms & Suites</a></li>
+                        <li><a href="#dining">Dining</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Experiences</h4>
+                    <ul>
+                        <li><a href="#culture">Local Tours</a></li>
+                        <li><a href="#amenities">Wellness</a></li>
+                        <li><a href="#dining">Cooking Classes</a></li>
+                        <li><a href="#culture">Wine Tasting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">Tunisia</a></li>
+                        <li><a href="#">+216 XX XXX XXX</a></li>
+                        <li><a href="#">hello@darezzahra.tn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Dar Ezzahra – Maison d'hôtes. All rights reserved.</span>
+                <span>Designed with love for authentic hospitality</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 600);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        // Reveal animations
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Testimonials slider
+        let currentTestimonial = 0;
+        const track = document.getElementById('testimonialTrack');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        const totalTestimonials = 3;
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Auto-rotate testimonials
+        let testimonialInterval = setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            goToTestimonial(currentTestimonial);
+        }, 5000);
+
+        document.querySelector('.testimonials-slider')?.addEventListener('mouseenter', () => {
+            clearInterval(testimonialInterval);
+        });
+        document.querySelector('.testimonials-slider')?.addEventListener('mouseleave', () => {
+            testimonialInterval = setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+                goToTestimonial(currentTestimonial);
+            }, 5000);
+        });
+
+        // Lightbox
+        const lightboxImages = [
+            'Photo into/3.jpg',
+            'Photo rooms/4.jpg',
+            'Photo into/4.jpg',
+            'Photo rooms/5.jpg',
+            'Photo into/5.jpg',
+            'Photo rooms/6.jpg',
+            'Photo rooms/7.jpg',
+            'Photo rooms/8.jpg',
+        ];
+        let currentImage = 0;
+
+        function openLightbox(index) {
+            currentImage = index;
+            document.getElementById('lightbox-img').src = lightboxImages[index];
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightbox(direction) {
+            currentImage = (currentImage + direction + lightboxImages.length) % lightboxImages.length;
+            document.getElementById('lightbox-img').src = lightboxImages[currentImage];
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightbox(1);
+            if (e.key === 'ArrowLeft') changeLightbox(-1);
+        });
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeLightbox();
+        });
+    </script>
+</body>
+</html>
